@@ -32,7 +32,7 @@ project:
 
 classification:
   arxiv: ["math.CO", "math.DG", "math.MG"]
-  msc2020: ["05D10", "51B10", "51M05", "53A30"]
+  msc2020: ["05D10", "51B10", "51M05", "53C18"]
 
 sources:
   - title: "Weakly Circle-Preserving Maps of Spheres and a Conjecture on Mobius Transformation"
