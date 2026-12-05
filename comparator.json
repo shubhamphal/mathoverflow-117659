@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow117659.isMobiusEmbedding_self_iff",
+    "Mathoverflow117659.no_five_coloring_twoSphere",
+    "Mathoverflow117659.exists_twoSphere_circularGP",
+    "Mathoverflow117659.no_sphere_coloring_without_rich_hypersphere",
+    "Mathoverflow117659.weakly_circle_preserving_six_point",
+    "Mathoverflow117659.weakly_circle_preserving_twoSphere",
+    "Mathoverflow117659.weakly_circle_preserving_into_sphere",
+    "Mathoverflow117659.mathoverflow_117659",
+    "Mathoverflow117659.weakly_hypersphere_preserving_isMobius",
+    "Mathoverflow117659.sharpness_n_plus_two",
+    "Mathoverflow117659.sharpness_cospherical_subfamily"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

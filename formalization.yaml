@@ -1,0 +1,211 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Weakly Circle-Preserving Maps of Spheres and a Conjecture on Mobius Transformation (MathOverflow 117659)"
+  description: >-
+    Unconditional Lean 4 resolution of MathOverflow question 117659 ("A
+    conjecture on Mobius transformation", posed on December 30, 2012 by
+    woodbass), together with an arbitrary-codimension generalization, a weakly
+    hypersphere-preserving rigidity corollary, and sharp counterexamples,
+    accompanied by the AMS LaTeX paper in paper/mathoverflow_117659.tex. With
+    zero continuity, measurability, injectivity, or surjectivity assumptions,
+    we prove that for all integers 1 < n <= N every map f : S^n -> S^N sending
+    each round circle of S^n into some round circle of S^N whose range contains
+    n + 3 distinct points with no n + 2 lying in any single round (n - 1)-sphere
+    of S^N is a Mobius embedding (a linear isometric inclusion followed by a
+    full Mobius transformation of S^N); setting N = n proves f lies in Mob(S^n).
+    The proof establishes from first principles the five-coloring theorem on
+    S^2, inductive round 2-sphere selection and the (n + 3)-coloring theorem on
+    S^n, a self-contained global six-point and five-point theorem for
+    f : S^2 -> S^N via Baire category, Gallai duality, Miquel's pivot theorem,
+    and Archimedean valuation-ring collapse, and a projective-flag dimensional
+    induction from 2 to n, along with both sharpness constructions for every
+    n > 1.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+  license: "Apache-2.0"
+  homepage: "https://github.com/shubhamphal/mathoverflow-117659"
+
+classification:
+  arxiv: ["math.CO", "math.DG", "math.MG"]
+  msc2020: ["05D10", "51B10", "51M05", "53A30"]
+
+sources:
+  - title: "Weakly Circle-Preserving Maps of Spheres and a Conjecture on Mobius Transformation"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_117659.tex"
+    relationship: "other"
+    note: "Original self-contained proof resolving MathOverflow question 117659 for all n > 1 and its arbitrary-codimension generalization for all 1 < n <= N, including the five-coloring theorem on S^2, round 2-sphere selection and higher-dimensional sphere colorings, a global six-point theorem for S^2 -> S^N, projective-flag higher-dimensional lifting, weakly hypersphere-preserving rigidity, and dual sharpness constructions, formalized in Lean 4 with companion AMS LaTeX paper (paper/mathoverflow_117659.tex, paper/mathoverflow_117659.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "A conjecture on Mobius transformation"
+    contributors:
+      - name: "woodbass"
+        role: "problem-proposer"
+    id: "https://mathoverflow.net/questions/117659"
+    type: "web post"
+    location: "https://mathoverflow.net/questions/117659"
+    relationship: "background"
+    note: "MathOverflow question 117659 (posted December 30, 2012 by woodbass), conjecturing that for every n > 1 any map f : S^n -> S^n carrying each circle into a circle whose image contains n + 3 points with no n + 2 in a single (n - 1)-sphere is a Mobius transformation."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Circle-preserving functions of spheres"
+    authors:
+      - "J. Gibbons"
+      - "C. Webb"
+    type: "paper"
+    location: "Transactions of the American Mathematical Society 248 (1979), no. 1, 67-83 (doi:10.1090/S0002-9947-1979-0521693-8)"
+    relationship: "background"
+    note: "Original six-point theorem for weakly circle-preserving maps on S^2, given a new self-contained global arbitrary-codimension proof in weakly_circle_preserving_six_point."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Colorings of the n-sphere and inversive geometry"
+    authors:
+      - "J. C. Gibbons"
+      - "Y. Luo"
+    type: "preprint"
+    location: "https://arxiv.org/abs/1307.5351"
+    relationship: "background"
+    note: "Preprint arXiv:1307.5351 (2013) introducing the five-coloring theorem on S^2 and the five-point theorem for n = 2 (Theorem 1.7), formalized self-containedly in no_five_coloring_twoSphere and generalized to arbitrary codimension in weakly_circle_preserving_twoSphere."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Weakly circle-preserving maps in inversive geometry"
+    authors:
+      - "J. C. Gibbons"
+      - "Y. Luo"
+    type: "preprint"
+    location: "https://arxiv.org/abs/1308.1752"
+    relationship: "background"
+    note: "Preprint arXiv:1308.1752 (2013) studying weakly circle-preserving maps between spheres (Theorems 1.5 and 4.3), complemented by our unconditional round 2-sphere selection and sharp |F| <= n - k projective-flag obstruction in weakly_circle_preserving_into_sphere."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Sphere-preserving maps in inversive geometry"
+    authors:
+      - "A. F. Beardon"
+      - "D. Minda"
+    type: "paper"
+    location: "Proceedings of the American Mathematical Society 130 (2002), no. 4, 987-998 (doi:10.1090/S0002-9939-01-06427-9)"
+    relationship: "background"
+    note: "Background on sphere-preserving characterizations of Mobius transformations in higher-dimensional inversive geometry."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete, self-contained proof over two fine-grained Mathlib imports in
+    Mathoverflow117659.lean (8,019 lines, 8 public definitions and
+    abbreviations, 11 exported theorems) covering: equivalence of
+    equidimensional Mobius embeddings with the full Mobius group IsMobius n;
+    the five-coloring theorem on S^2; inductive round 2-sphere selection and
+    the (n + 3)-coloring theorem on S^n; the global six-point and five-point
+    theorems for weakly circle-preserving maps S^2 -> S^N; the
+    arbitrary-codimension classification weakly_circle_preserving_into_sphere
+    for all 1 < n <= N and affirmative resolution mathoverflow_117659 of
+    MathOverflow 117659 for all n > 1; weakly hypersphere-preserving rigidity;
+    and both (n + 2)-point flag and single-cospherical-subfamily sharpness
+    theorems for all n > 1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing inversive-geometric proof design, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 6 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 117659; formalized from first principles over two fine-grained Mathlib imports without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents developed the global six-point proof, unconditional 2-sphere selection, and projective-flag higher-dimensional lifting argument, wrote Mathoverflow117659.lean, and prepared paper/mathoverflow_117659.tex."
+
+fidelity:
+  divergences: >-
+    None. Sph n is Metric.sphere 0 1 in EuclideanSpace R (Fin (n + 1));
+    IsRoundSphere n d C characterizes round (d - 1)-spheres as intersections of
+    d-dimensional affine subspaces with Sph n having at least two points (d = 2
+    for round circles, d = n for round (n - 1)-spheres); IsMobius n is the
+    submonoid (group) of self-maps of Sph n generated by restrictions of linear
+    isometries of R^{n + 1} and inversions in spheres orthogonal to Sph n;
+    IsWeaklyCirclePreserving n N f requires each round circle of Sph n to map
+    into some round circle of Sph N with no regularity, injectivity, or
+    surjectivity hypothesis; and HasGeneralPositionRange n N f requires n + 3
+    distinct points in Set.range f with no n + 2 lying in any single round
+    (n - 1)-sphere of Sph N, matching MathOverflow 117659 verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and official comparator across all 11 exported theorems (zero sorry, zero decide tactic or native_decide, zero set_option or maxHeartbeats overrides, depending solely on propext, Classical.choice, and Quot.sound), verbatim statement fidelity audit against MathOverflow question 117659, prior-art attribution audit, and declaration-level alignment check against paper/mathoverflow_117659.tex."
+
+alignment:
+  namespace: "Mathoverflow117659"
+  statements:
+    - source: "Proposition 2.4 (paper/mathoverflow_117659.tex); equivalence of equidimensional Mobius embeddings and Mob(S^n)"
+      lean: "Mathoverflow117659.isMobiusEmbedding_self_iff"
+      module: "Mathoverflow117659"
+      status: "proved"
+      note: "Proves IsMobiusEmbedding n n f <-> IsMobius n f for every n >= 0 and f : S^n -> S^n."
+    - source: "Theorem 1.3 (paper/mathoverflow_117659.tex); five-coloring theorem on S^2"
+      lean: "Mathoverflow117659.no_five_coloring_twoSphere"
+      module: "Mathoverflow117659"
+      status: "proved"
+      note: "Proves that every surjective coloring of S^2 with k >= 5 colors admits a round circle meeting at least four distinct colors."
+    - source: "Theorem 1.4(1) (paper/mathoverflow_117659.tex); inductive round 2-sphere selection"
+      lean: "Mathoverflow117659.exists_twoSphere_circularGP"
+      module: "Mathoverflow117659"
+      status: "proved"
+      note: "Proves that for all 1 < n <= N, every weakly circle-preserving f : S^n -> S^N with general-position range admits a round 2-sphere whose image contains five distinct points with no four concyclic."
+    - source: "Theorem 1.4(2) (paper/mathoverflow_117659.tex); higher-dimensional sphere-coloring theorem"
+      lean: "Mathoverflow117659.no_sphere_coloring_without_rich_hypersphere"
+      module: "Mathoverflow117659"
+      status: "proved"
+      note: "Proves that for every n > 1 and k >= n + 3, every surjective k-coloring of S^n admits a round (n - 1)-sphere meeting at least n + 2 distinct colors."
+    - source: "Theorem 1.5(1) (paper/mathoverflow_117659.tex); global six-point theorem in arbitrary codimension"
+      lean: "Mathoverflow117659.weakly_circle_preserving_six_point"
+      module: "Mathoverflow117659"
+      status: "proved"
+      note: "Proves that for every N >= 2, any weakly circle-preserving f : S^2 -> S^N with |f(S^2)| >= 6 omitting at least two range points from every round circle is a Mobius embedding."
+    - source: "Theorem 1.5(2) (paper/mathoverflow_117659.tex); five-point theorem in arbitrary codimension"
+      lean: "Mathoverflow117659.weakly_circle_preserving_twoSphere"
+      module: "Mathoverflow117659"
+      status: "proved"
+      note: "Proves that for every N >= 2, any weakly circle-preserving f : S^2 -> S^N whose range contains five distinct points with no four concyclic is a Mobius embedding."
+    - source: "Theorem 1.1 (paper/mathoverflow_117659.tex); arbitrary-codimension classification of weakly circle-preserving sphere maps"
+      lean: "Mathoverflow117659.weakly_circle_preserving_into_sphere"
+      module: "Mathoverflow117659"
+      status: "proved"
+      note: "Proves that for all 1 < n <= N, every weakly circle-preserving f : S^n -> S^N with general-position range is a Mobius embedding."
+    - source: "Corollary 1.2 (paper/mathoverflow_117659.tex); affirmative resolution of MathOverflow question 117659"
+      lean: "Mathoverflow117659.mathoverflow_117659"
+      module: "Mathoverflow117659"
+      status: "proved"
+      note: "Proves that for every n > 1, every weakly circle-preserving f : S^n -> S^n whose range contains n + 3 distinct points with no n + 2 in any single round (n - 1)-sphere belongs to Mob(S^n)."
+    - source: "Corollary 1.6 (paper/mathoverflow_117659.tex); weakly hypersphere-preserving rigidity"
+      lean: "Mathoverflow117659.weakly_hypersphere_preserving_isMobius"
+      module: "Mathoverflow117659"
+      status: "proved"
+      note: "Proves that for every n > 1, every weakly (n - 1)-sphere-preserving f : S^n -> S^n with general-position range belongs to Mob(S^n)."
+    - source: "Proposition 1.7(1) (paper/mathoverflow_117659.tex); sharpness of the (n + 3)-point threshold"
+      lean: "Mathoverflow117659.sharpness_n_plus_two"
+      module: "Mathoverflow117659"
+      status: "proved"
+      note: "Constructs for every n > 1 a non-Mobius map f : S^n -> S^n that is both weakly circle-preserving and weakly hypersphere-preserving with (n + 2)-point non-cospherical range."
+    - source: "Proposition 1.7(2) (paper/mathoverflow_117659.tex); sharpness of universal (n + 2)-point non-cosphericality"
+      lean: "Mathoverflow117659.sharpness_cospherical_subfamily"
+      module: "Mathoverflow117659"
+      status: "proved"
+      note: "Constructs for every n > 1 an infinite-range non-Mobius map f : S^n -> S^n that is both weakly circle-preserving and weakly hypersphere-preserving and has n + 3 distinct range points with a unique cospherical (n + 2)-subset."
+
+acknowledgements: "Built with Lean 4 and Mathlib by the mathlib community. Open problem sourced from MathOverflow question 117659 (woodbass, December 30, 2012)."
